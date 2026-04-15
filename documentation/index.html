@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation – Boostly HTML Template</title>
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --accent: #22D3EE;
+      --dark: #0F172A;
+      --gray: #64748B;
+      --light: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--dark); line-height: 1.7; background: var(--light); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .doc-wrapper { display: flex; max-width: 1200px; margin: 0 auto; min-height: 100vh; }
+    .doc-sidebar { width: 260px; background: var(--white); border-right: 1px solid var(--border); padding: 30px 20px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+    .doc-sidebar .logo { display: flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 22px; color: var(--dark); margin-bottom: 30px; }
+    .doc-sidebar .logo span { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .doc-sidebar nav a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--gray); font-size: 14px; font-weight: 500; margin-bottom: 4px; transition: all 0.2s; }
+    .doc-sidebar nav a:hover, .doc-sidebar nav a.active { background: rgba(79,70,229,0.08); color: var(--primary); text-decoration: none; }
+    .doc-sidebar nav .nav-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); margin: 20px 0 8px 12px; }
+    .doc-main { flex: 1; padding: 40px 60px; max-width: 860px; }
+    .doc-main h1 { font-family: 'Manrope', sans-serif; font-size: 32px; font-weight: 800; margin-bottom: 10px; color: var(--dark); }
+    .doc-main h2 { font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 700; margin-top: 50px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--border); color: var(--dark); }
+    .doc-main h3 { font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 600; margin-top: 30px; margin-bottom: 12px; color: var(--dark); }
+    .doc-main p { margin-bottom: 16px; color: var(--gray); font-size: 15px; }
+    .doc-main ul, .doc-main ol { margin-bottom: 16px; padding-left: 24px; color: var(--gray); font-size: 15px; }
+    .doc-main li { margin-bottom: 6px; }
+    .doc-main code { background: rgba(79,70,229,0.08); color: var(--primary); font-family: 'Fira Code', 'Consolas', monospace; font-size: 13px; padding: 2px 6px; border-radius: 4px; }
+    .doc-main pre { background: var(--dark); color: #E2E8F0; padding: 20px; border-radius: 12px; overflow-x: auto; margin-bottom: 20px; font-size: 13px; line-height: 1.6; }
+    .doc-main pre code { background: transparent; color: inherit; padding: 0; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .badge-version { background: rgba(79,70,229,0.1); color: var(--primary); }
+    .badge-date { background: rgba(100,116,139,0.1); color: var(--gray); }
+    .doc-intro { font-size: 17px; color: var(--gray); margin-bottom: 30px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
+    table th, table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    table th { background: rgba(79,70,229,0.04); font-weight: 600; color: var(--dark); }
+    table td { color: var(--gray); }
+    .callout { background: rgba(79,70,229,0.06); border-left: 4px solid var(--primary); padding: 16px 20px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 14px; color: var(--dark); }
+    @media (max-width: 768px) {
+      .doc-wrapper { flex-direction: column; }
+      .doc-sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); }
+      .doc-main { padding: 30px 20px; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="doc-wrapper">
+    <!-- Sidebar -->
+    <aside class="doc-sidebar">
+      <div class="logo"><span>B</span> Boostly</div>
+      <nav>
+        <div class="nav-label">Getting Started</div>
+        <a href="#introduction" class="active">Introduction</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#installation">Installation</a>
+
+        <div class="nav-label">Structure</div>
+        <a href="#file-structure">File Structure</a>
+        <a href="#html-structure">HTML Structure</a>
+        <a href="#css-structure">CSS Architecture</a>
+        <a href="#js-features">JavaScript Features</a>
+
+        <div class="nav-label">Customization</div>
+        <a href="#colors">Colors & Theming</a>
+        <a href="#typography">Typography</a>
+        <a href="#dark-mode">Dark Mode</a>
+        <a href="#images">Images & Icons</a>
+        <a href="#components">Components</a>
+
+        <div class="nav-label">Reference</div>
+        <a href="#pages">Pages List</a>
+        <a href="#credits">Credits</a>
+        <a href="#support">Support</a>
+        <a href="#changelog">Changelog</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="doc-main">
+      <h1>Boostly Documentation</h1>
+      <p class="doc-intro">
+        <span class="badge badge-version">v1.0.0</span>
+        <span class="badge badge-date">January 2026</span>
+        <br><br>
+        Thank you for purchasing Boostly – Performance Marketing HTML Template. This documentation will guide you through the template setup, customization, and deployment.
+      </p>
+
+      <!-- Introduction -->
+      <h2 id="introduction">Introduction</h2>
+      <p>Boostly is a modern, premium HTML5 template designed for digital marketing agencies, SEO companies, and performance marketing firms. It features 15+ pages, a dark mode toggle, glassmorphism effects, smooth animations, and is fully responsive.</p>
+      <p><strong>Key Features:</strong></p>
+      <ul>
+        <li>15+ pre-built HTML pages</li>
+        <li>Light & Dark mode with localStorage persistence</li>
+        <li>Glassmorphism & gradient design elements</li>
+        <li>Smooth scroll reveal animations</li>
+        <li>Fully responsive (mobile-first approach)</li>
+        <li>Pure Vanilla JavaScript (no jQuery or frameworks)</li>
+        <li>SEO-optimized semantic HTML5 markup</li>
+        <li>Well-organized and commented code</li>
+        <li>Cross-browser compatibility</li>
+        <li>Font Awesome 6.5 icons</li>
+        <li>Google Fonts (Inter + Manrope)</li>
+      </ul>
+
+      <!-- Requirements -->
+      <h2 id="requirements">Requirements</h2>
+      <p>Boostly is a static HTML/CSS/JS template. You only need:</p>
+      <ul>
+        <li>A modern code editor (VS Code recommended)</li>
+        <li>A web browser (Chrome, Firefox, Safari, Edge)</li>
+        <li>Basic knowledge of HTML, CSS, and JavaScript</li>
+        <li>A web server or hosting service (for deployment)</li>
+      </ul>
+      <div class="callout">No build tools, npm packages, or frameworks are required. Simply edit the HTML files and upload to your server.</div>
+
+      <!-- Installation -->
+      <h2 id="installation">Installation</h2>
+      <h3>Step 1: Extract Files</h3>
+      <p>Unzip the downloaded package to your desired location.</p>
+      <h3>Step 2: Open in Editor</h3>
+      <p>Open the <code>boostly</code> folder in your preferred code editor.</p>
+      <h3>Step 3: Preview</h3>
+      <p>Open <code>index.html</code> in a web browser to preview the template. For development, we recommend using a local server extension like "Live Server" for VS Code.</p>
+      <h3>Step 4: Customize</h3>
+      <p>Edit the HTML files, swap images, update text content, and adjust colors using CSS custom properties.</p>
+
+      <!-- File Structure -->
+      <h2 id="file-structure">File Structure</h2>
+      <pre><code>boostly/
+├── assets/
+│   ├── css/
+│   │   ├── style.css          (Main stylesheet)
+│   │   └── responsive.css     (Media queries)
+│   ├── js/
+│   │   └── main.js            (All JavaScript)
+│   ├── images/                 (Image assets)
+│   └── fonts/                  (Custom fonts if any)
+├── documentation/
+│   └── index.html              (This file)
+├── index.html                  (Homepage)
+├── about.html                  (About page)
+├── services.html               (Services listing)
+├── service-details.html        (Single service)
+├── case-studies.html           (Portfolio/case studies)
+├── pricing.html                (Pricing plans)
+├── blog.html                   (Blog grid)
+├── blog-details.html           (Single blog post)
+├── contact.html                (Contact page)
+├── team.html                   (Team page)
+├── faq.html                    (FAQ page)
+├── careers.html                (Careers page)
+└── 404.html                    (Error page)</code></pre>
+
+      <!-- HTML Structure -->
+      <h2 id="html-structure">HTML Structure</h2>
+      <p>Every page follows a consistent structure:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;!-- Meta, Fonts, CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="preloader"&gt;...&lt;/div&gt;
+  &lt;header class="header"&gt;...&lt;/header&gt;
+  &lt;div class="nav-overlay"&gt;&lt;/div&gt;
+  &lt;section class="page-header"&gt;...&lt;/section&gt;
+  &lt;!-- Page Content Sections --&gt;
+  &lt;section class="cta section"&gt;...&lt;/section&gt;
+  &lt;footer class="footer"&gt;...&lt;/footer&gt;
+  &lt;a class="back-to-top"&gt;...&lt;/a&gt;
+  &lt;script src="assets/js/main.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <!-- CSS Structure -->
+      <h2 id="css-structure">CSS Architecture</h2>
+      <p>The CSS is organized into 25 clearly commented sections in <code>style.css</code>:</p>
+      <ol>
+        <li>CSS Variables & Reset</li>
+        <li>Typography</li>
+        <li>Utility Classes</li>
+        <li>Buttons</li>
+        <li>Preloader</li>
+        <li>Header & Navigation</li>
+        <li>Hero Section</li>
+        <li>Clients Logos</li>
+        <li>Services Section</li>
+        <li>About Section</li>
+        <li>Stats Counter</li>
+        <li>Portfolio / Case Studies</li>
+        <li>Pricing Section</li>
+        <li>Testimonials</li>
+        <li>CTA Section</li>
+        <li>Blog Section</li>
+        <li>Footer</li>
+        <li>Page Headers</li>
+        <li>FAQ Section</li>
+        <li>Contact Section</li>
+        <li>404 Page</li>
+        <li>Team Section</li>
+        <li>Careers Section</li>
+        <li>Dark Mode</li>
+        <li>Animations</li>
+      </ol>
+      <p>Responsive styles are in <code>responsive.css</code> with breakpoints at:</p>
+      <table>
+        <tr><th>Breakpoint</th><th>Target</th></tr>
+        <tr><td><code>1200px</code></td><td>Large tablets & small laptops</td></tr>
+        <tr><td><code>992px</code></td><td>Tablets</td></tr>
+        <tr><td><code>768px</code></td><td>Small tablets & large phones</td></tr>
+        <tr><td><code>576px</code></td><td>Small phones</td></tr>
+      </table>
+
+      <!-- JS Features -->
+      <h2 id="js-features">JavaScript Features</h2>
+      <p>All JavaScript is in a single file <code>main.js</code> using Vanilla JS (no dependencies). Features include:</p>
+      <table>
+        <tr><th>Feature</th><th>Description</th></tr>
+        <tr><td>Preloader</td><td>Smooth page loading animation</td></tr>
+        <tr><td>Sticky Header</td><td>Header becomes sticky after scrolling 50px</td></tr>
+        <tr><td>Mobile Menu</td><td>Hamburger toggle with slide-in navigation</td></tr>
+        <tr><td>Dark Mode</td><td>Toggle with localStorage persistence</td></tr>
+        <tr><td>Smooth Scroll</td><td>Anchored sections with smooth scrolling</td></tr>
+        <tr><td>Scroll Reveal</td><td>Elements animate in when scrolled into view</td></tr>
+        <tr><td>Counter Animation</td><td>Animated number counters on stats section</td></tr>
+        <tr><td>Portfolio Filter</td><td>Category-based filtering for case studies</td></tr>
+        <tr><td>FAQ Accordion</td><td>Single-open accordion for FAQ items</td></tr>
+        <tr><td>Back to Top</td><td>Floating button appears after scrolling</td></tr>
+        <tr><td>Contact Form</td><td>AJAX simulation with validation</td></tr>
+        <tr><td>Typing Effect</td><td>Animated text rotation in hero section</td></tr>
+        <tr><td>Parallax</td><td>Subtle parallax on scroll for backgrounds</td></tr>
+        <tr><td>Active Page</td><td>Auto-highlights the current page in navigation</td></tr>
+      </table>
+
+      <!-- Colors -->
+      <h2 id="colors">Colors & Theming</h2>
+      <p>All colors are defined as CSS custom properties in <code>:root</code> for easy customization:</p>
+      <pre><code>:root {
+  --primary: #4F46E5;        /* Indigo - Main brand color */
+  --primary-dark: #4338CA;   /* Darker indigo for hovers */
+  --primary-light: #818CF8;  /* Lighter indigo for accents */
+  --accent: #22D3EE;         /* Cyan - Secondary accent */
+  --dark: #0F172A;           /* Dark backgrounds */
+  --dark-lighter: #1E293B;   /* Slightly lighter dark */
+  --gray: #64748B;           /* Body text */
+  --gray-light: #94A3B8;     /* Muted text */
+  --light: #F8FAFC;          /* Light backgrounds */
+  --white: #FFFFFF;          /* White */
+  --border: #E2E8F0;         /* Border color */
+}</code></pre>
+      <p>To change the color scheme, simply edit these variables. All components reference them, so changes propagate throughout the template.</p>
+
+      <!-- Typography -->
+      <h2 id="typography">Typography</h2>
+      <p>The template uses two Google Fonts:</p>
+      <table>
+        <tr><th>Font</th><th>Usage</th><th>Weights</th></tr>
+        <tr><td><strong>Manrope</strong></td><td>Headings (h1-h6, logo)</td><td>400, 500, 600, 700, 800</td></tr>
+        <tr><td><strong>Inter</strong></td><td>Body text, buttons, labels</td><td>300, 400, 500, 600, 700</td></tr>
+      </table>
+      <p>To change fonts, update the Google Fonts <code>&lt;link&gt;</code> in each HTML file's <code>&lt;head&gt;</code> and the CSS variables.</p>
+
+      <!-- Dark Mode -->
+      <h2 id="dark-mode">Dark Mode</h2>
+      <p>Dark mode is toggled via a button in the header. It works by adding <code>data-theme="dark"</code> to the <code>&lt;html&gt;</code> element, which activates CSS variable overrides:</p>
+      <pre><code>[data-theme="dark"] {
+  --dark: #F8FAFC;
+  --light: #0F172A;
+  --white: #1E293B;
+  --border: #334155;
+  --gray: #94A3B8;
+  /* ... more overrides */
+}</code></pre>
+      <p>The user's preference is saved in <code>localStorage</code> and persists across pages.</p>
+
+      <!-- Images -->
+      <h2 id="images">Images & Icons</h2>
+      <p>The template uses:</p>
+      <ul>
+        <li><strong>Unsplash:</strong> Placeholder images via direct URLs. Replace these with your own images for production.</li>
+        <li><strong>Font Awesome 6.5.1:</strong> Icons loaded from CDN. Use <code>&lt;i class="fas fa-icon-name"&gt;</code> syntax.</li>
+        <li><strong>Logo Ipsum:</strong> Placeholder client logos. Replace with real client logos.</li>
+      </ul>
+      <div class="callout"><strong>Important:</strong> For production, download and host images locally instead of using external URLs. Replace all Unsplash URLs with your own optimized images.</div>
+
+      <!-- Components -->
+      <h2 id="components">Components</h2>
+      <h3>Buttons</h3>
+      <pre><code>&lt;!-- Primary Button --&gt;
+&lt;a href="#" class="btn btn-primary"&gt;Button Text&lt;/a&gt;
+
+&lt;!-- Outline Button --&gt;
+&lt;a href="#" class="btn btn-outline"&gt;Button Text&lt;/a&gt;
+
+&lt;!-- Large Button --&gt;
+&lt;a href="#" class="btn btn-primary btn-lg"&gt;Large Button&lt;/a&gt;
+
+&lt;!-- Small Button --&gt;
+&lt;a href="#" class="btn btn-primary btn-sm"&gt;Small Button&lt;/a&gt;</code></pre>
+
+      <h3>Section Layout</h3>
+      <pre><code>&lt;section class="section"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="section-header reveal"&gt;
+      &lt;span class="section-label"&gt;Label&lt;/span&gt;
+      &lt;h2 class="section-title"&gt;Title&lt;/h2&gt;
+      &lt;p class="section-desc"&gt;Description&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;!-- Section content --&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+
+      <h3>Counter Animation</h3>
+      <p>Add these data attributes to trigger the counter:</p>
+      <pre><code>&lt;span class="stat-number"
+  data-count="250"
+  data-suffix="+"
+  data-prefix=""&gt;0&lt;/span&gt;</code></pre>
+
+      <h3>Scroll Reveal</h3>
+      <p>Add <code>class="reveal"</code> to any element to animate it on scroll:</p>
+      <pre><code>&lt;div class="reveal"&gt;This will animate in&lt;/div&gt;</code></pre>
+
+      <!-- Pages -->
+      <h2 id="pages">Pages List</h2>
+      <table>
+        <tr><th>Page</th><th>File</th><th>Description</th></tr>
+        <tr><td>Homepage</td><td><code>index.html</code></td><td>Hero, services, portfolio, pricing, testimonials, blog</td></tr>
+        <tr><td>About</td><td><code>about.html</code></td><td>Company story, mission, team preview</td></tr>
+        <tr><td>Services</td><td><code>services.html</code></td><td>All services with process section</td></tr>
+        <tr><td>Service Details</td><td><code>service-details.html</code></td><td>Individual service with sidebar</td></tr>
+        <tr><td>Case Studies</td><td><code>case-studies.html</code></td><td>Portfolio with detailed case study cards</td></tr>
+        <tr><td>Pricing</td><td><code>pricing.html</code></td><td>3 pricing plans with FAQ</td></tr>
+        <tr><td>Blog</td><td><code>blog.html</code></td><td>Blog grid with pagination</td></tr>
+        <tr><td>Blog Details</td><td><code>blog-details.html</code></td><td>Full article with sidebar</td></tr>
+        <tr><td>Contact</td><td><code>contact.html</code></td><td>Contact form, info, map</td></tr>
+        <tr><td>Team</td><td><code>team.html</code></td><td>Leadership and specialists</td></tr>
+        <tr><td>FAQ</td><td><code>faq.html</code></td><td>Categorized FAQ sections</td></tr>
+        <tr><td>Careers</td><td><code>careers.html</code></td><td>Benefits and job listings</td></tr>
+        <tr><td>404</td><td><code>404.html</code></td><td>Styled error page</td></tr>
+      </table>
+
+      <!-- Credits -->
+      <h2 id="credits">Credits</h2>
+      <table>
+        <tr><th>Resource</th><th>License</th></tr>
+        <tr><td><a href="https://fonts.google.com/specimen/Inter" target="_blank">Inter Font</a></td><td>Open Font License</td></tr>
+        <tr><td><a href="https://fonts.google.com/specimen/Manrope" target="_blank">Manrope Font</a></td><td>Open Font License</td></tr>
+        <tr><td><a href="https://fontawesome.com/" target="_blank">Font Awesome 6.5</a></td><td>Font Awesome Free License</td></tr>
+        <tr><td><a href="https://unsplash.com/" target="_blank">Unsplash Images</a></td><td>Unsplash License (free for commercial)</td></tr>
+        <tr><td><a href="https://logoipsum.com/" target="_blank">Logo Ipsum</a></td><td>Free for mockups</td></tr>
+      </table>
+
+      <!-- Support -->
+      <h2 id="support">Support</h2>
+      <p>If you have questions or need help, you can reach out through:</p>
+      <ul>
+        <li><strong>ThemeForest Comments:</strong> Leave a comment on the item page</li>
+        <li><strong>Email Support:</strong> support@boostly.com</li>
+        <li><strong>Response Time:</strong> We aim to respond within 24 hours (business days)</li>
+      </ul>
+      <div class="callout"><strong>Note:</strong> Support covers bug fixes, documentation clarification, and template-specific questions. Custom development, third-party plugin configuration, and hosting issues are not included.</div>
+
+      <!-- Changelog -->
+      <h2 id="changelog">Changelog</h2>
+      <h3>Version 1.0.0 – January 2026</h3>
+      <ul>
+        <li>Initial release</li>
+        <li>15 HTML pages included</li>
+        <li>Light & Dark mode</li>
+        <li>Full responsive design</li>
+        <li>Complete documentation</li>
+      </ul>
+
+      <br><br>
+      <p style="text-align:center;color:var(--gray);font-size:13px;">&copy; 2026 Boostly. All Rights Reserved.</p>
+    </main>
+  </div>
+
+</body>
+</html>
